@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard Lom</title>
+</head>
+<body>
+  <h1>📊 Dashboard Lom</h1>
+
+  <p>Estado del sistema:</p>
+
+  <div id="contenido">Cargando datos...</div>
+
+  <script>
+    fetch("data.json")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("contenido").innerHTML =
+          "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+      })
+      .catch(() => {
+        document.getElementById("contenido").innerHTML =
+          "No hay datos todavía.";
+      });
+  </script>
+</body>
+</html>
